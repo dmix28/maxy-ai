@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAXY AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #101114;
+      color: white;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 22px 35px;
+      border-bottom: 1px solid #292a30;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .orb {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #8c9cff, #343b85, #17182c);
+      box-shadow: 0 0 50px #444bba66;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #92939d;
+    }
+
+    #chat {
+      width: 100%;
+      max-width: 650px;
+      margin-top: 25px;
+    }
+
+    .message {
+      background: #202127;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+
+    .user {
+      background: #303448;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 650px;
+      padding: 15px;
+      background: #202127;
+      border: 1px solid #34353d;
+      border-radius: 15px;
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      background: #7887ff;
+      border: none;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #666873;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>MAXY</header>
+
+<main>
+  <div class="orb"></div>
+  <h1>Hey, I'm Maxy.</h1>
+  <p class="subtitle">Your personal AI assistant.</p>
+
+  <div id="chat"></div>
+
+  <div class="input-area">
+    <input id="message" placeholder="Ask Maxy anything..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</main>
+
+<footer>MAXY AI · YOUR PERSONAL ASSISTANT</footer>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    if (!input.value.trim()) return;
+
+    const message = document.createElement("div");
+    message.className = "message user";
+    message.textContent = input.value;
+
+    chat.appendChild(message);
+
+    const reply = document.createElement("div");
+    reply.className = "message";
+    reply.textContent = "Hey! I'm Maxy. My AI brain is coming soon!";
+
+    chat.appendChild(reply);
+
+    input.value = "";
+  }
+</script>
+
+</body>
+</html>
